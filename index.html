@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>moon — デザイン事務所</title>
+  <meta name="description" content="moon — ロゴ・紙・Webの一貫性で、ブランドの本質を静かに形にするデザイン事務所。">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif JP"', 'Georgia', 'serif'],
+          },
+          colors: {
+            cosmos: '#05050a',
+            gold: '#c4b49a',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background: #05050a;
+    }
+
+    /* ── 固定タイポグラフィ（ロゴ以外・最小12px） ── */
+    .type-section-label {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      color: rgba(196, 180, 154, 0.7);
+    }
+
+    .type-section-title {
+      font-size: 20px;
+      font-weight: 200;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    .type-subsection-title {
+      font-size: 16px;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .type-card-title {
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    .type-body {
+      font-size: 14px;
+      font-weight: 200;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .flow-card-num {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      color: #c4b49a;
+    }
+
+    .flow-card-title {
+      margin: 0 0 0.4rem;
+    }
+
+    .flow-card-desc {
+      margin: 0;
+    }
+
+    @media (min-width: 640px) {
+      .type-section-title {
+        font-size: 24px;
+        letter-spacing: 0.15em;
+      }
+
+      .type-subsection-title {
+        font-size: 18px;
+      }
+
+      .type-card-title {
+        font-size: 18px;
+        letter-spacing: 0.14em;
+      }
+
+      .type-body {
+        font-size: 16px;
+        line-height: 2;
+      }
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      background: transparent;
+      color: #f0ece4;
+      font-family: "Noto Serif JP", Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #05050a url('images/background.jpg') center center / cover no-repeat;
+      pointer-events: none;
+    }
+
+    .page-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 128px;
+    }
+
+    .page-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: rgba(5, 5, 10, 0.54);
+    }
+
+    /* is-intro-locked: INTRO_MODE フラグ（overflow は動的に変更しない） */
+
+    .phase-sticky {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ── Phase 1: Intro（100dvh + クッション帯・ロゴ sticky 維持） ── */
+    .phase-intro {
+      height: calc(100dvh + 48dvh);
+    }
+
+    .intro-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    body:not(.intro-complete) .intro-layer {
+      transition: opacity 0.55s ease;
+    }
+
+    body.intro-complete .intro-layer,
+    body.intro-complete .moon-wrap,
+    body.intro-complete #scroll-hint,
+    body.intro-complete #scene-2-label,
+    body.intro-complete #scene-2-logo,
+    body.intro-complete .tagline-char {
+      transition: none;
+    }
+
+    .moon-wrap-glow {
+      position: absolute;
+      inset: 0;
+      scale: 1.35;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(220, 210, 180, 0.16) 0%,
+        rgba(220, 210, 180, 0.05) 42%,
+        transparent 72%
+      );
+      pointer-events: none;
+    }
+
+    .moon-wrap-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 18px rgba(220, 210, 180, 0.42))
+        drop-shadow(0 0 42px rgba(220, 210, 180, 0.22));
+    }
+
+    .moon-wrap {
+      will-change: transform, opacity;
+    }
+
+    .moon-wrap.is-exiting {
+      animation: moon-exit 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .moon-wrap.is-exiting > div:first-child {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    @keyframes moon-exit {
+      from { transform: scale(1); opacity: 1; }
+      to   { transform: scale(3.5); opacity: 0; }
+    }
+
+    #intro-scene-2 {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.intro-scene-2-visible #intro-scene-1 {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.intro-scene-2-visible #intro-scene-2 {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #scene-2-label,
+    #scene-2-logo {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    body.intro-scene-2-visible #scene-2-label {
+      animation: scene2-fade-up 0.55s ease 0.1s forwards;
+    }
+
+    body.intro-scene-2-visible #scene-2-logo {
+      animation: scene2-fade-up 0.6s ease 0.22s forwards;
+    }
+
+    @keyframes scene2-fade-up {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tagline-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    #scene-2-tagline.is-animating .tagline-char {
+      animation: tagline-char-in 0.38s ease forwards;
+    }
+
+    @keyframes tagline-char-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #scroll-hint {
+      transition: opacity 0.4s ease;
+    }
+
+    body.intro-scene-2-visible #scroll-hint {
+      opacity: 0;
+    }
+
+    /* クッション：intro 高さに吸収（レイアウト上はゼロ） */
+    .phase-cushion {
+      position: relative;
+      height: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .scene-bg--sky {
+      background: transparent;
+    }
+
+    .phase-contact .scene-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 10, 0) 0%,
+        rgba(5, 5, 10, 0.12) 50%,
+        rgba(5, 5, 10, 0.3) 100%
+      );
+    }
+
+    .phase-ending .scene-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 10, 0.26) 0%,
+        rgba(5, 5, 10, 0.42) 45%,
+        rgba(5, 5, 10, 0.58) 100%
+      );
+    }
+
+    .ending-scroll-darken {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(5, 5, 10, 0.55);
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    /* ── Phase 2: ABOUT + FLOW（scroll 連動・縦タイムライン） ── */
+    .phase-about-flow {
+      position: relative;
+      margin-top: -1px;
+      background: transparent;
+    }
+
+    .about-flow-sticky {
+      position: sticky;
+      top: -1px;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .about-flow-track {
+      width: 100%;
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 5rem 1.25rem 2.5rem;
+      will-change: transform;
+    }
+
+    .about-block {
+      text-align: center;
+      padding-bottom: 1.25rem;
+    }
+
+    .flow-block {
+      margin-top: 4rem;
+      text-align: center;
+    }
+
+    .flow-grid {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      max-width: 24rem;
+    }
+
+    .flow-card {
+      text-align: center;
+      padding: 0.85rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    @media (min-width: 640px) {
+      .flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+        max-width: 36rem;
+      }
+
+      .flow-card {
+        padding: 1.15rem 1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .flow-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 40rem;
+      }
+    }
+
+    /* ── Phase 3: Services カルーセル ── */
+    .phase-services {
+      height: 168dvh;
+      background: transparent;
+    }
+
+    .services-header {
+      flex-shrink: 0;
+    }
+
+    .carousel-viewport {
+      width: 100%;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: var(--carousel-peek, 24px);
+      width: max-content;
+      padding-left: calc((100vw - var(--carousel-card-w, 300px)) / 2);
+      will-change: transform;
+    }
+
+    .carousel-card {
+      flex: 0 0 var(--carousel-card-w, 300px);
+      pointer-events: none;
+    }
+
+    .carousel-card-body {
+      overflow-y: auto;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.02);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+      min-height: 300px;
+      max-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.15rem 1rem;
+    }
+
+    .carousel-card.is-active .carousel-card-body {
+      border-color: rgba(196, 180, 154, 0.32);
+      background: rgba(255, 255, 255, 0.035);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 640px) {
+      .carousel-card-body {
+        min-height: 320px;
+        max-height: 360px;
+        padding: 1.35rem 1.15rem;
+      }
+    }
+
+    .service-card-label {
+      margin: 0 0 0.5rem;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.38em;
+      color: rgba(196, 180, 154, 0.65);
+    }
+
+    .service-card-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: #f0ece4;
+    }
+
+    .service-card-price {
+      margin: 0.4rem 0 0;
+      font-family: "Noto Serif JP", Georgia, serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(196, 180, 154, 0.92);
+    }
+
+    .service-card-price-suffix {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .service-card-divider {
+      width: 1.75rem;
+      height: 1px;
+      margin: 0.6rem auto;
+      background: linear-gradient(90deg, transparent, rgba(196, 180, 154, 0.4), transparent);
+    }
+
+    .service-card-desc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 200;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    @media (min-width: 640px) {
+      .service-card-desc {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+    }
+
+    /* ── Phase 4: Contact ── */
+    .phase-contact {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 3.5rem 1.25rem 1.5rem;
+      background: transparent;
+    }
+
+    #contact-content {
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: translateY(30px);
+      width: 100%;
+      max-width: 28rem;
+    }
+
+    .contact-form {
+      margin-top: 1.25rem;
+      text-align: left;
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: rgba(196, 180, 154, 0.85);
+    }
+
+    .form-label .required {
+      margin-left: 0.25rem;
+      font-size: 12px;
+      color: rgba(196, 180, 154, 0.65);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 5, 10, 0.85);
+      padding: 0.7rem 0.9rem;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: #f0ece4;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(196, 180, 154, 0.45);
+      box-shadow: 0 0 0 1px rgba(196, 180, 154, 0.15);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23c4b49a' stroke-width='1.2' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      padding-right: 2rem;
+    }
+
+    .form-select option {
+      background: #05050a;
+      color: #f0ece4;
+    }
+
+    .form-textarea {
+      min-height: 7rem;
+      resize: vertical;
+      line-height: 1.75;
+    }
+
+    .form-checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .privacy-policy-box {
+      max-height: 13rem;
+      overflow-y: auto;
+      margin-top: 0.45rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(5, 5, 10, 0.6);
+      font-size: 12px;
+      font-weight: 200;
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.8);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(196, 180, 154, 0.35) transparent;
+    }
+
+    .privacy-policy-box::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .privacy-policy-box::-webkit-scrollbar-thumb {
+      border-radius: 9999px;
+      background: rgba(196, 180, 154, 0.35);
+    }
+
+    .privacy-policy-box-title {
+      margin: 0 0 0.65rem;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(196, 180, 154, 0.85);
+    }
+
+    .privacy-policy-box-lead {
+      margin: 0 0 0.75rem;
+    }
+
+    .privacy-policy-box-section {
+      margin: 0 0 0.7rem;
+    }
+
+    .privacy-policy-box-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .privacy-policy-box-section-title {
+      margin: 0 0 0.35rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .privacy-policy-box-section p {
+      margin: 0;
+    }
+
+    .form-checkbox {
+      margin-top: 0.15rem;
+      width: 0.85rem;
+      height: 0.85rem;
+      flex-shrink: 0;
+      accent-color: #c4b49a;
+    }
+
+    .form-checkbox-label {
+      font-size: 14px;
+      font-weight: 200;
+      line-height: 1.7;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .form-submit {
+      display: block;
+      width: 100%;
+      border-radius: 9999px;
+      border: 1px solid rgba(196, 180, 154, 0.55);
+      background: transparent;
+      padding: 0.9rem 1.5rem;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      color: rgba(196, 180, 154, 0.92);
+      cursor: pointer;
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .form-submit:hover {
+      background: rgba(196, 180, 154, 0.08);
+      border-color: rgba(196, 180, 154, 0.75);
+    }
+
+    /* ── Phase 5: Ending（月の昇り + 特商法） ── */
+    .phase-ending {
+      position: relative;
+      background: transparent;
+    }
+
+    .ending-moon-track {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ending-sticky {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .ending-moon-layer {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 5;
+      width: clamp(15rem, 60vw, 24rem);
+      height: clamp(15rem, 60vw, 24rem);
+      opacity: 0;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .ending-moon-glow {
+      position: absolute;
+      inset: 0;
+      scale: 1.35;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(220, 210, 180, 0.16) 0%,
+        rgba(220, 210, 180, 0.05) 42%,
+        transparent 72%
+      );
+    }
+
+    .ending-moon-disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ending-moon-figure {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 447 / 558;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .ending-moon-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 18px rgba(220, 210, 180, 0.42))
+        drop-shadow(0 0 42px rgba(220, 210, 180, 0.22));
+    }
+
+    .ending-moon-shadow {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 10, 0.88);
+      filter: blur(0.3px);
+      opacity: 1;
+      will-change: opacity;
+      pointer-events: none;
+      -webkit-mask-image: url('images/moon.png');
+      mask-image: url('images/moon.png');
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+    }
+
+    .ending-footer {
+      position: relative;
+      z-index: 10;
+      padding: clamp(2.5rem, 8dvh, 4rem) 1rem clamp(1.25rem, 4dvh, 2rem);
+    }
+
+    .ending-legal {
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 1rem;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 200;
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0.5rem;
+      background: rgba(5, 5, 10, 0.78);
+    }
+
+    .ending-legal-title {
+      margin: 0 0 0.65rem;
+      padding-bottom: 0.5rem;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-align: center;
+      color: rgba(196, 180, 154, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ending-legal-table {
+      margin: 0;
+    }
+
+    .ending-legal-row {
+      display: grid;
+      grid-template-columns: 6.75rem 1fr;
+      gap: 0.25rem 0.65rem;
+      padding: 0.42rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .ending-legal-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ending-legal-row dt {
+      margin: 0;
+      font-weight: 300;
+      color: rgba(196, 180, 154, 0.8);
+    }
+
+    .ending-legal-row dd {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .ending-copyright {
+      margin: clamp(1.75rem, 5dvh, 2.5rem) auto 0;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .ending-footer {
+        padding: clamp(3rem, 7dvh, 4rem) 1.25rem clamp(1.5rem, 4dvh, 2.25rem);
+      }
+
+      .ending-legal {
+        padding: 1rem 1.15rem 1.1rem;
+      }
+
+      .ending-legal-row {
+        grid-template-columns: 7.25rem 1fr;
+        gap: 0.3rem 0.85rem;
+        padding: 0.48rem 0;
+      }
+
+      .form-submit {
+        font-size: 16px;
+        padding: 1rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .ending-legal-row {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+        padding: 0.5rem 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ending-moon-layer,
+      .ending-moon-shadow {
+        transition: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .moon-wrap.is-exiting,
+      #scene-2-label,
+      #scene-2-logo,
+      .tagline-char,
+      #about-flow-sticky,
+      #about-flow-track,
+      #contact-content,
+      .carousel-track {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="is-intro-locked">
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <!-- Phase 1: Scene 1 + Scene 2（ロゴ sticky・148dvh） -->
+  <section class="phase-intro" id="phase-intro">
+    <div class="phase-sticky" id="intro-sticky">
+      <div class="intro-layer" id="intro-scene-1">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="moon-wrap relative h-36 w-36 sm:h-56 sm:w-56 md:h-64 md:w-64 lg:h-72 lg:w-72" id="moon-wrap">
+            <div class="moon-wrap-glow" aria-hidden="true"></div>
+            <img data-img="moon" alt="満月" class="moon-wrap-img">
+          </div>
+        </div>
+        <div class="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 text-center sm:bottom-8" id="scroll-hint">
+          <p class="text-[0.5rem] font-extralight tracking-[0.45em] text-white/25 sm:text-[0.55rem]">SCROLL</p>
+          <div class="mx-auto mt-2 h-6 w-px bg-gradient-to-b from-white/10 to-transparent sm:h-8"></div>
+        </div>
+      </div>
+      <div class="intro-layer" id="intro-scene-2">
+        <div class="absolute inset-0 flex items-center justify-center px-5 py-6 sm:px-6">
+          <div class="w-full max-w-2xl text-center">
+            <p class="type-section-label mb-4 sm:mb-6" id="scene-2-label">DESIGN STUDIO</p>
+            <h1 class="text-[3rem] font-extralight tracking-[0.2em] sm:text-7xl md:text-8xl sm:tracking-[0.25em]" id="scene-2-logo">moon</h1>
+            <p class="type-body mt-6 sm:mt-8 tracking-[0.28em] text-white/65 sm:tracking-[0.32em]" id="scene-2-tagline" aria-label="ひかりが　満ちるように"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- クッション：Scene 2 完了後〜ABOUT手前（短い橋渡し帯） -->
+  <section class="phase-cushion" id="phase-cushion" aria-hidden="true">
+    <div class="scene-bg scene-bg--sky"></div>
+  </section>
+
+  <!-- Phase 2: Scene 3 ABOUT → FLOW（scroll 連動・縦タイムライン） -->
+  <section class="phase-about-flow" id="phase-about">
+    <div class="scene-bg scene-bg--sky"></div>
+    <div class="about-flow-sticky" id="about-flow-sticky">
+      <div class="about-flow-track" id="about-flow-track">
+        <div class="about-block" id="about-content">
+          <p class="type-section-label mb-4 sm:mb-5">ABOUT</p>
+          <h2 class="type-section-title leading-relaxed">
+            目的を整理し<br>最も伝わるカタチへ
+          </h2>
+          <p class="type-body mx-auto mt-5 max-w-lg sm:mt-8">
+            デザインの目的は<br>
+            単に綺麗にかざることではなく<br>
+            複雑な情報を美しく整理すること。<br>
+            あなたのビジネスが持つ<br>
+            本来の魅力を見つめ直し<br>
+            届けたい人へ
+          </p>
+          <div class="mx-auto mt-6 h-px w-12 bg-gradient-to-r from-transparent via-gold/40 to-transparent sm:mt-10 sm:w-16"></div>
+        </div>
+
+        <div class="flow-block" id="flow-content">
+          <p class="type-section-label mb-4 sm:mb-5">FLOW</p>
+          <p class="type-subsection-title mb-6 sm:mb-8">制作の流れ</p>
+          <ol class="flow-grid">
+            <li class="flow-card">
+              <span class="flow-card-num">01</span>
+              <h3 class="flow-card-title type-card-title">お問い合わせ</h3>
+              <p class="flow-card-desc type-body">フォームよりお気軽にご連絡ください</p>
+            </li>
+            <li class="flow-card">
+              <span class="flow-card-num">02</span>
+              <h3 class="flow-card-title type-card-title">ヒアリング</h3>
+              <p class="flow-card-desc type-body">目的やターゲットを丁寧に確認します</p>
+            </li>
+            <li class="flow-card">
+              <span class="flow-card-num">03</span>
+              <h3 class="flow-card-title type-card-title">ご提案・お見積もり</h3>
+              <p class="flow-card-desc type-body">最適なプランをご提示します</p>
+            </li>
+            <li class="flow-card">
+              <span class="flow-card-num">04</span>
+              <h3 class="flow-card-title type-card-title">ご契約・お支払い</h3>
+              <p class="flow-card-desc type-body">内容確定後、正式なご契約となります</p>
+            </li>
+            <li class="flow-card">
+              <span class="flow-card-num">05</span>
+              <h3 class="flow-card-title type-card-title">制作・修正確認</h3>
+              <p class="flow-card-desc type-body">進捗を共有しながら丁寧に作り込みます</p>
+            </li>
+            <li class="flow-card">
+              <span class="flow-card-num">06</span>
+              <h3 class="flow-card-title type-card-title">納品</h3>
+              <p class="flow-card-desc type-body">公開設定を行い、運用スタートとなります</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 3: Scene 4 SERVICES（カルーセル横スライド） -->
+  <section class="phase-services" id="phase-services">
+    <div class="phase-sticky" id="services-sticky">
+      <div class="scene-bg scene-bg--sky"></div>
+      <div class="relative z-10 flex h-full flex-col items-center justify-center px-0 py-6 sm:py-8">
+        <div class="services-header mb-3 w-full px-4 text-center sm:mb-4 sm:px-8">
+          <p class="type-section-label mb-1">SERVICES</p>
+          <h2 class="type-section-title">Web制作プラン</h2>
+        </div>
+        <div class="carousel-viewport w-full" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            <div class="carousel-card" data-card="0">
+              <div class="carousel-card-body">
+                <p class="service-card-label">PLAN 01</p>
+                <h3 class="service-card-title">Logo</h3>
+                <p class="service-card-price">¥10,000<span class="service-card-price-suffix"> 〜 (税込)</span></p>
+                <div class="service-card-divider" aria-hidden="true"></div>
+                <p class="service-card-desc">あなたの活動やお店の「顔」となるシンボルマークの設計。想いをじっくりと紐解き、長く大切に使えるカタチへ。</p>
+              </div>
+            </div>
+            <div class="carousel-card" data-card="1">
+              <div class="carousel-card-body">
+                <p class="service-card-label">PLAN 02</p>
+                <h3 class="service-card-title">Print</h3>
+                <p class="service-card-price">¥3,000<span class="service-card-price-suffix"> 〜 (税込)</span></p>
+                <div class="service-card-divider" aria-hidden="true"></div>
+                <p class="service-card-desc">手にした瞬間に嬉しくなる、上質な名刺やカード。紙質の選定から美しいレイアウトまで、丁寧にお手伝。</p>
+              </div>
+            </div>
+            <div class="carousel-card" data-card="2">
+              <div class="carousel-card-body">
+                <p class="service-card-label">PLAN 03</p>
+                <h3 class="service-card-title">Landing Page</h3>
+                <p class="service-card-price">¥80,000<span class="service-card-price-suffix"> 〜 (税込)</span></p>
+                <div class="service-card-divider" aria-hidden="true"></div>
+                <p class="service-card-desc">お問い合わせや売上に直結させる特化型の1ページ。全体の構成案からデザインまで、まるごとワンストップで構築。</p>
+              </div>
+            </div>
+            <div class="carousel-card" data-card="3">
+              <div class="carousel-card-body">
+                <p class="service-card-label">PLAN 04</p>
+                <h3 class="service-card-title">Standard Web</h3>
+                <p class="service-card-price">¥150,000<span class="service-card-price-suffix"> 〜 (税込)</span></p>
+                <div class="service-card-divider" aria-hidden="true"></div>
+                <p class="service-card-desc">事業の信頼性をしっかり伝える公式サイト。お知らせの追加など、ご自身での編集（CMS）にも柔軟に対応。</p>
+              </div>
+            </div>
+            <div class="carousel-card" data-card="4">
+              <div class="carousel-card-body">
+                <p class="service-card-label">PLAN 05</p>
+                <h3 class="service-card-title">Light Web</h3>
+                <p class="service-card-price">¥35,000<span class="service-card-price-suffix"> 〜 (税込)</span></p>
+                <div class="service-card-divider" aria-hidden="true"></div>
+                <p class="service-card-desc">「まずは名刺代わりに1ページ欲しい」という方向け。初期費用を最小限に抑えつつ、上質なWeb空間をご用意。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 4: CONTACT -->
+  <section class="phase-contact" id="phase-contact">
+    <div class="scene-bg scene-bg--sky"></div>
+    <div class="relative z-10 w-full max-w-md px-1 sm:px-0" id="contact-content">
+      <p class="type-section-label text-center">CONTACT</p>
+      <h2 class="type-section-title mt-2 text-center">お問い合わせ</h2>
+
+      <form
+        class="contact-form"
+        id="contact-form"
+        action="#"
+        method="post"
+        novalidate
+      >
+
+        <div class="form-field">
+          <label class="form-label" for="contact-name">お名前<span class="required">必須</span></label>
+          <input class="form-input" type="text" id="contact-name" name="name" required autocomplete="name" placeholder="山田 太郎">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="contact-email">メールアドレス<span class="required">必須</span></label>
+          <input class="form-input" type="email" id="contact-email" name="email" required autocomplete="email" placeholder="hello@example.com">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="contact-plan">ご希望のプラン</label>
+          <select class="form-select" id="contact-plan" name="plan">
+            <option value="ロゴデザイン（¥10,000〜）">ロゴデザイン</option>
+            <option value="名刺・ショップカード（¥3,000〜）">名刺・ショップカード</option>
+            <option value="ランディングページ（LP）（¥80,000〜）">ランディングページ（LP）</option>
+            <option value="Standard Web（ホームページ）（¥150,000〜）">Standard Web（ホームページ）</option>
+            <option value="Light Web（ライトプラン）（¥35,000〜）">Light Web（ライトプラン）</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="contact-message">お問い合わせ内容</label>
+          <textarea class="form-textarea" id="contact-message" name="message" placeholder="ご要望やご質問をお聞かせください"></textarea>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">プライバシーポリシー（個人情報保護方針）</span>
+          <div class="privacy-policy-box" tabindex="0" aria-label="プライバシーポリシー全文">
+            <p class="privacy-policy-box-title">プライバシーポリシー（個人情報保護方針）</p>
+            <p class="privacy-policy-box-lead">moon design studio（以下「当事業」といいます。）は、お客様のプライバシーを尊重し、個人情報の保護に努めております。</p>
+            <section class="privacy-policy-box-section">
+              <p class="privacy-policy-box-section-title">1. 個人情報の収集と利用目的</p>
+              <p>当事業では、お客様が当フォームを利用してお問い合わせされる際に、氏名、メールアドレス、ご希望プラン等の個人情報を収集いたします。収集した個人情報は、お問い合わせに対する回答や業務上の確認のご連絡、およびそれに付随するサポート業務の遂行にのみ利用し、目的外の利用は行いません。</p>
+            </section>
+            <section class="privacy-policy-box-section">
+              <p class="privacy-policy-box-section-title">2. 個人情報の管理と第三者への開示</p>
+              <p>当事業は、お預かりした個人情報を適切かつ厳重に管理いたします。法令に基づく場合を除き、ご本人の同意を得ることなく個人情報を第三者に開示・提供することはありません。</p>
+            </section>
+            <section class="privacy-policy-box-section">
+              <p class="privacy-policy-box-section-title">3. 免責事項</p>
+              <p>当サイトに掲載されているコンテンツの内容につきましては、正確性や安全性を保証するものではありません。当サイトに掲載された内容によって生じた損害等について、一切の責任を負いかねますのでご了承ください。</p>
+            </section>
+            <section class="privacy-policy-box-section">
+              <p class="privacy-policy-box-section-title">4. プライバシーポリシーの変更</p>
+              <p>当事業は、個人情報に関して適用される日本の法令を遵守するとともに、本プライバシーポリシーの内容を適宜見直し、改善に努めます。</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="form-checkbox-row">
+          <input class="form-checkbox" type="checkbox" id="contact-privacy" name="privacy" required value="同意済み">
+          <label class="form-checkbox-label" for="contact-privacy">プライバシーポリシーに同意する<span class="required">必須</span></label>
+        </div>
+
+        <button type="submit" class="form-submit">送信する</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Phase 5: Ending（月の昇り + 特商法） -->
+  <section class="phase-ending" id="phase-ending">
+    <div class="scene-bg scene-bg--sky"></div>
+    <div class="ending-scroll-darken" id="ending-scroll-darken" aria-hidden="true"></div>
+    <div class="ending-moon-track" id="ending-moon-track">
+      <div class="ending-sticky" id="ending-sticky">
+        <div class="ending-moon-layer" id="ending-moon-layer">
+          <div class="ending-moon-glow" aria-hidden="true"></div>
+          <div class="ending-moon-disc">
+            <div class="ending-moon-figure">
+              <img data-img="moon" alt="" class="ending-moon-img" id="ending-moon-img">
+              <div class="ending-moon-shadow" id="ending-moon-shadow" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ending-footer" id="ending-footer">
+      <aside class="ending-legal" id="ending-legal" aria-label="特定商取引法に基づく表記">
+        <p class="ending-legal-title">特定商取引法に基づく表記</p>
+        <dl class="ending-legal-table">
+          <div class="ending-legal-row">
+            <dt>事業者の名称</dt>
+            <dd>moon</dd>
+          </div>
+          <div class="ending-legal-row">
+            <dt>運営責任者</dt>
+            <dd>水木　百花</dd>
+          </div>
+          <div class="ending-legal-row">
+            <dt>所在地</dt>
+            <dd>〒107-0062<br>東京都港区南青山３丁目１番３６号青山丸竹ビル６F</dd>
+          </div>
+          <div class="ending-legal-row">
+            <dt>連絡先</dt>
+            <dd>moondesign.momo@gmail.com</dd>
+          </div>
+          <div class="ending-legal-row">
+            <dt>販売価格</dt>
+            <dd>サービス紹介ページ（SERVICES）に記載の通り</dd>
+          </div>
+          <div class="ending-legal-row">
+            <dt>支払時期・方法</dt>
+            <dd>契約締結後、制作着手前、または指定の期日まで（銀行振込）</dd>
+          </div>
+          <div class="ending-legal-row">
+            <dt>引き渡し時期</dt>
+            <dd>制作完了後、サーバーへのアップロード（公開）またはデータ納品をもって引き渡し完了</dd>
+          </div>
+          <div class="ending-legal-row">
+            <dt>返品・キャンセル</dt>
+            <dd>役務の性質上、制作着手後のお客様都合によるキャンセル・返金はお受けできません。</dd>
+          </div>
+        </dl>
+      </aside>
+      <p class="ending-copyright" id="ending-copyright">&copy; 2026 moon design studio</p>
+    </div>
+  </section>
+
+  <script>
+    /* ── 差し替え可能な画像URL（表示確認用・直リンク） ── */
+    const IMAGES = {
+      moon: 'images/moon.png',
+    };
+
+    const TAGLINE_TEXT = 'ひかりが　満ちるように';
+    const TAGLINE_CHAR_DELAY_MS = 42;
+    const TAGLINE_CHAR_DUR_MS = 380;
+    const CAROUSEL_PEEK_PX = 24;
+    const SWIPE_THRESHOLD = 40;
+    const REENTER_THRESHOLD = 5;
+
+    const CUSHION_BRIDGE_START = 0.45;
+    const CUSHION_SCROLL_VH = 48;
+    const ABOUT_BRIDGE_RISE_PX = 56;
+
+    const ENDING_SCROLL_RATIO = 2.0;
+    const ENDING_MOON_ENTER_SPAN_VH = 0.5;
+    const ENDING_MOON_ENTER_OPACITY_MAX = 0.35;
+    const ENDING_MOON_RISE_FROM_VH = 0.38;
+    const ENDING_MOON_OPACITY_END = 0.28;
+    const ENDING_MOON_RISE_END = 0.85;
+    const ENDING_MOON_PHASE_START = 0.08;
+    const ENDING_MOON_PHASE_END = 0.92;
+
+    /* ── MODE 状態機械 ── */
+    const MODE = { INTRO: 'INTRO_MODE', SCROLL: 'SCROLL_MODE' };
+    const INTRO_STEP = {
+      IDLE: 'idle',
+      ANIM: 'anim',
+      TAGLINE: 'tagline',
+      WAIT_RELEASE: 'wait_release',
+    };
+
+    let mode = MODE.INTRO;
+    let introStep = INTRO_STEP.IDLE;
+    let introComplete = false;
+    let isReentering = false;
+    let ticking = false;
+    let touchStartY = 0;
+    let scrollHasLeftTop = false;
+    let aboutFlowMetrics = { scrollable: 0, trackH: 0, vh: 0 };
+    let carouselMetrics = { cardW: 300, gap: CAROUSEL_PEEK_PX, step: 324 };
+
+    const phaseIntro = document.getElementById('phase-intro');
+    const phaseCushion = document.getElementById('phase-cushion');
+    const phaseAbout = document.getElementById('phase-about');
+    const phaseServices = document.getElementById('phase-services');
+    const phaseEnding = document.getElementById('phase-ending');
+    const moonWrap = document.getElementById('moon-wrap');
+    const introScene1 = document.getElementById('intro-scene-1');
+    const introScene2 = document.getElementById('intro-scene-2');
+    const scrollHint = document.getElementById('scroll-hint');
+    const scene2Label = document.getElementById('scene-2-label');
+    const scene2Logo = document.getElementById('scene-2-logo');
+    const scene2Tagline = document.getElementById('scene-2-tagline');
+    const aboutContent = document.getElementById('about-content');
+    const flowContent = document.getElementById('flow-content');
+    const aboutFlowSticky = document.getElementById('about-flow-sticky');
+    const aboutFlowTrack = document.getElementById('about-flow-track');
+    const endingMoonTrack = document.getElementById('ending-moon-track');
+    const endingMoonLayer = document.getElementById('ending-moon-layer');
+    const endingMoonShadow = document.getElementById('ending-moon-shadow');
+    const endingScrollDarken = document.getElementById('ending-scroll-darken');
+    const contactContent = document.getElementById('contact-content');
+    const carouselTrack = document.getElementById('carousel-track');
+    const carouselCards = Array.from(document.querySelectorAll('.carousel-card'));
+
+    function clamp(v, min, max) {
+      return Math.min(max, Math.max(min, v));
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function applyImages() {
+      document.querySelectorAll('[data-img]').forEach((el) => {
+        const key = el.getAttribute('data-img');
+        if (IMAGES[key]) el.src = IMAGES[key];
+      });
+    }
+
+    function buildTaglineChars() {
+      scene2Tagline.innerHTML = '';
+      TAGLINE_TEXT.split('').forEach((ch) => {
+        const span = document.createElement('span');
+        span.className = 'tagline-char';
+        span.textContent = ch;
+        scene2Tagline.appendChild(span);
+      });
+    }
+
+    function measureCarousel() {
+      const vw = window.innerWidth;
+      const cardW = Math.min(vw * 0.88, 360);
+      document.documentElement.style.setProperty('--carousel-card-w', cardW + 'px');
+      document.documentElement.style.setProperty('--carousel-peek', CAROUSEL_PEEK_PX + 'px');
+      carouselMetrics = {
+        cardW,
+        gap: CAROUSEL_PEEK_PX,
+        step: cardW + CAROUSEL_PEEK_PX,
+      };
+    }
+
+    function getSectionProgress(section) {
+      const rect = section.getBoundingClientRect();
+      const scrollable = section.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return rect.top <= 0 ? 1 : 0;
+      return clamp(-rect.top / scrollable, 0, 1);
+    }
+
+    function getIntroEndY() {
+      return phaseIntro.offsetHeight;
+    }
+
+    function getCushionScrollPx() {
+      return window.innerHeight * (CUSHION_SCROLL_VH / 100);
+    }
+
+    function getAboutStartY() {
+      return getIntroEndY();
+    }
+
+    function getEndingMoonProgress() {
+      if (!endingMoonTrack) return 0;
+      const rect = endingMoonTrack.getBoundingClientRect();
+      const moonScrollable = Math.max(window.innerHeight * ENDING_SCROLL_RATIO, 1);
+      return clamp(-rect.top / moonScrollable, 0, 1);
+    }
+
+    function getEndingMoonEnterProgress() {
+      if (!endingMoonTrack) return 0;
+      const vh = window.innerHeight;
+      const rect = endingMoonTrack.getBoundingClientRect();
+      return clamp((vh - rect.top) / (vh * ENDING_MOON_ENTER_SPAN_VH), 0, 1);
+    }
+
+    function measureEnding() {
+      if (!endingMoonTrack) return;
+      const vh = window.innerHeight;
+      const moonScrollable = Math.max(vh * ENDING_SCROLL_RATIO, 1);
+      endingMoonTrack.style.height = (vh + moonScrollable) + 'px';
+      if (phaseEnding) phaseEnding.style.height = '';
+    }
+
+    function resetEndingVisual() {
+      if (endingMoonLayer) {
+        endingMoonLayer.style.opacity = '0';
+        endingMoonLayer.style.transform =
+          'translate(-50%, calc(-50% + ' + (ENDING_MOON_RISE_FROM_VH * 100) + 'vh)) scale(0.5)';
+      }
+      if (endingMoonShadow) {
+        endingMoonShadow.style.opacity = '1';
+      }
+      if (endingScrollDarken) {
+        endingScrollDarken.style.opacity = '0';
+      }
+    }
+
+    function updateEnding() {
+      if (!endingMoonTrack || !endingMoonLayer) return;
+
+      const rect = endingMoonTrack.getBoundingClientRect();
+      const vh = window.innerHeight;
+
+      if (rect.top > vh || rect.bottom < 0) {
+        if (rect.top > vh) resetEndingVisual();
+        return;
+      }
+
+      const moonP = getEndingMoonProgress();
+      const enterP = getEndingMoonEnterProgress();
+      const moonT = clamp(moonP / ENDING_MOON_RISE_END, 0, 1);
+      const moonEased = prefersReducedMotion() ? (moonT > 0.5 ? 1 : 0) : easeOutCubic(moonT);
+      const riseFrom = vh * ENDING_MOON_RISE_FROM_VH;
+      const riseY = (1 - moonEased) * riseFrom;
+      const moonScale = 0.5 + 0.5 * moonEased;
+      const opacityFromScroll = easeOutCubic(clamp(moonP / ENDING_MOON_OPACITY_END, 0, 1));
+      const opacityFromEnter = easeOutCubic(enterP) * ENDING_MOON_ENTER_OPACITY_MAX;
+      const moonOpacity = prefersReducedMotion()
+        ? (moonP > 0.1 ? 1 : 0)
+        : clamp(Math.max(opacityFromScroll, opacityFromEnter), 0, 1);
+
+      endingMoonLayer.style.opacity = String(moonOpacity);
+      endingMoonLayer.style.transform =
+        'translate(-50%, calc(-50% + ' + riseY + 'px)) scale(' + moonScale + ')';
+
+      if (endingMoonShadow) {
+        const phaseT = clamp(
+          (moonP - ENDING_MOON_PHASE_START) / (ENDING_MOON_PHASE_END - ENDING_MOON_PHASE_START),
+          0,
+          1
+        );
+        const phaseEased = prefersReducedMotion()
+          ? (phaseT > 0.5 ? 1 : 0)
+          : easeOutCubic(phaseT);
+        endingMoonShadow.style.opacity = String(1 - phaseEased);
+      }
+
+      if (endingScrollDarken) {
+        const darkenT = easeOutCubic(clamp(moonP, 0, 1));
+        endingScrollDarken.style.opacity = String(darkenT * 0.85);
+      }
+    }
+
+    function measureAboutFlow() {
+      if (!phaseAbout || !aboutFlowTrack) return;
+
+      const vh = window.innerHeight;
+      const trackH = aboutFlowTrack.offsetHeight;
+      const scrollable = Math.max(trackH - vh, 0);
+
+      phaseAbout.style.height = (vh + scrollable) + 'px';
+      aboutFlowMetrics = { scrollable, trackH, vh };
+    }
+
+    function getAboutBridgeStartY() {
+      const vh = window.innerHeight;
+      return vh + getCushionScrollPx() * CUSHION_BRIDGE_START;
+    }
+
+    function resetAboutFlowScroll() {
+      if (aboutFlowSticky) {
+        aboutFlowSticky.style.opacity = '0';
+      }
+      if (aboutFlowTrack) {
+        aboutFlowTrack.style.transform = 'translate3d(0,0,0)';
+      }
+    }
+
+    function updateAboutFlowScroll(scrollY) {
+      if (!aboutFlowSticky || !aboutFlowTrack) return;
+
+      const bridgeStartY = getAboutBridgeStartY();
+      const aboutStartY = getAboutStartY();
+
+      if (scrollY < bridgeStartY) {
+        aboutFlowSticky.style.opacity = '0';
+        aboutFlowTrack.style.transform = 'translate3d(0,0,0)';
+        return;
+      }
+
+      if (scrollY < aboutStartY) {
+        const t = (scrollY - bridgeStartY) / Math.max(aboutStartY - bridgeStartY, 1);
+        const fade = prefersReducedMotion() ? (t > 0.5 ? 1 : 0) : easeOutCubic(t);
+        const riseY = prefersReducedMotion() ? 0 : ABOUT_BRIDGE_RISE_PX * (1 - t);
+        aboutFlowSticky.style.opacity = String(fade);
+        aboutFlowTrack.style.transform = 'translate3d(0,' + riseY + 'px,0)';
+        return;
+      }
+
+      aboutFlowSticky.style.opacity = '1';
+
+      const sectionP = getSectionProgress(phaseAbout);
+      const offset = sectionP * aboutFlowMetrics.scrollable;
+      aboutFlowTrack.style.transform = 'translate3d(0,' + (-offset) + 'px,0)';
+    }
+
+    function syncScene2InlineBeforeClassRemoval() {
+      introScene2.style.opacity = '1';
+      introScene2.style.pointerEvents = 'auto';
+      scene2Label.style.opacity = '1';
+      scene2Label.style.transform = 'translateY(0)';
+      scene2Logo.style.opacity = '1';
+      scene2Logo.style.transform = 'translateY(0)';
+      scene2Tagline.querySelectorAll('.tagline-char').forEach((ch) => {
+        ch.style.opacity = '1';
+        ch.style.transform = 'translateY(0)';
+      });
+    }
+
+    /* ═══════════════════════════════════════
+       INTRO_MODE：入力駆動（scrollY は使わない）
+       ═══════════════════════════════════════ */
+
+    function showScene2() {
+      document.body.classList.add('intro-scene-2-visible');
+    }
+
+    function playTaglineAnimation() {
+      introStep = INTRO_STEP.TAGLINE;
+      const chars = scene2Tagline.querySelectorAll('.tagline-char');
+      chars.forEach((ch, i) => {
+        ch.style.animationDelay = (i * TAGLINE_CHAR_DELAY_MS) + 'ms';
+      });
+      scene2Tagline.classList.add('is-animating');
+
+      const totalMs = (chars.length - 1) * TAGLINE_CHAR_DELAY_MS + TAGLINE_CHAR_DUR_MS + 80;
+      setTimeout(onTaglineComplete, totalMs);
+    }
+
+    function onTaglineComplete() {
+      introStep = INTRO_STEP.WAIT_RELEASE;
+      enableScrollMode();
+    }
+
+    function onMoonAnimEnd() {
+      showScene2();
+      playTaglineAnimation();
+    }
+
+    function startIntroSequence() {
+      if (mode !== MODE.INTRO || introStep !== INTRO_STEP.IDLE) return;
+
+      introStep = INTRO_STEP.ANIM;
+
+      if (prefersReducedMotion()) {
+        moonWrap.classList.remove('is-exiting');
+        moonWrap.style.transform = '';
+        moonWrap.style.opacity = '0';
+        showScene2();
+        scene2Tagline.classList.add('is-animating');
+        scene2Tagline.querySelectorAll('.tagline-char').forEach((ch) => {
+          ch.style.opacity = '1';
+          ch.style.transform = 'none';
+        });
+        setTimeout(onTaglineComplete, 100);
+        return;
+      }
+
+      moonWrap.classList.remove('is-exiting');
+      moonWrap.style.transform = '';
+      moonWrap.style.opacity = '';
+      void moonWrap.offsetWidth;
+      moonWrap.classList.add('is-exiting');
+      moonWrap.addEventListener('animationend', onMoonAnimEnd, { once: true });
+    }
+
+    function enableScrollMode() {
+      if (mode === MODE.SCROLL) return;
+      if (introStep !== INTRO_STEP.WAIT_RELEASE) return;
+
+      mode = MODE.SCROLL;
+      introComplete = true;
+
+      syncScene2InlineBeforeClassRemoval();
+
+      scene2Tagline.classList.remove('is-animating');
+      scene2Tagline.querySelectorAll('.tagline-char').forEach((ch) => {
+        ch.style.animationDelay = '';
+      });
+
+      document.body.classList.remove('is-intro-locked', 'intro-scene-2-visible');
+      document.body.classList.add('intro-complete');
+
+      scrollHasLeftTop = false;
+
+      requestAnimationFrame(() => {
+        measureAboutFlow();
+        updateIntroCorridor(window.scrollY);
+        updateScrollMode();
+      });
+    }
+
+    function releaseToScrollMode() {
+      enableScrollMode();
+    }
+
+    function handleIntroInput(direction) {
+      if (direction !== 'down') return;
+
+      if (introStep === INTRO_STEP.IDLE) {
+        startIntroSequence();
+        return;
+      }
+      if (introStep === INTRO_STEP.WAIT_RELEASE) {
+        releaseToScrollMode();
+      }
+    }
+
+    function onIntroWheel(e) {
+      if (mode !== MODE.INTRO) return;
+
+      if (introStep === INTRO_STEP.ANIM || introStep === INTRO_STEP.TAGLINE) {
+        e.preventDefault();
+        return;
+      }
+
+      if (e.deltaY > 0) {
+        e.preventDefault();
+        handleIntroInput('down');
+      } else {
+        e.preventDefault();
+      }
+    }
+
+    function onIntroTouchStart(e) {
+      if (mode !== MODE.INTRO) return;
+      touchStartY = e.touches[0].clientY;
+    }
+
+    function onIntroTouchMove(e) {
+      if (mode !== MODE.INTRO) return;
+      e.preventDefault();
+    }
+
+    function onIntroTouchEnd(e) {
+      if (mode !== MODE.INTRO) return;
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      if (dy >= SWIPE_THRESHOLD) handleIntroInput('down');
+    }
+
+    function onIntroKeydown(e) {
+      if (mode !== MODE.INTRO) return;
+      if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        handleIntroInput('down');
+      }
+    }
+
+    function onIntroScrollLock() {
+      if (mode !== MODE.INTRO) return;
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    }
+
+    function clearCorridorInlineStyles() {
+      moonWrap.classList.remove('is-exiting');
+      moonWrap.style.transform = '';
+      moonWrap.style.opacity = '';
+
+      introScene1.style.opacity = '';
+      introScene1.style.pointerEvents = '';
+      introScene2.style.opacity = '';
+      introScene2.style.pointerEvents = '';
+
+      scrollHint.style.opacity = '';
+
+      scene2Label.style.opacity = '';
+      scene2Label.style.transform = '';
+      scene2Logo.style.opacity = '';
+      scene2Logo.style.transform = '';
+
+      scene2Tagline.classList.remove('is-animating');
+      scene2Tagline.querySelectorAll('.tagline-char').forEach((ch) => {
+        ch.style.opacity = '';
+        ch.style.transform = '';
+        ch.style.animationDelay = '';
+      });
+    }
+
+    function resetIntroVisualToIdle() {
+      clearCorridorInlineStyles();
+      buildTaglineChars();
+    }
+
+    function reenterIntroMode() {
+      if (mode !== MODE.SCROLL || !introComplete || isReentering) return;
+
+      isReentering = true;
+      mode = MODE.INTRO;
+      introStep = INTRO_STEP.IDLE;
+      introComplete = false;
+
+      window.scrollTo(0, 0);
+      document.body.classList.add('is-intro-locked');
+      document.body.classList.remove('intro-complete', 'intro-scene-2-visible');
+
+      resetIntroVisualToIdle();
+      resetAboutFlowScroll();
+      resetEndingVisual();
+      scrollHasLeftTop = false;
+
+      requestAnimationFrame(() => {
+        isReentering = false;
+      });
+    }
+
+    function tryReenterIntroMode() {
+      if (mode !== MODE.SCROLL || !introComplete || isReentering) return;
+
+      const scrollY = window.scrollY;
+
+      if (scrollY > REENTER_THRESHOLD) {
+        scrollHasLeftTop = true;
+        return;
+      }
+
+      if (!scrollHasLeftTop) return;
+
+      reenterIntroMode();
+    }
+
+    /* ═══════════════════════════════════════
+       SCROLL_MODE：3ゾーン制（scrollY 駆動）
+       Zone A: intro コリドー [0, introEndY)
+       Zone B: クッション（空白帯）
+       Zone C: ABOUT / FLOW scroll 連動タイムライン
+       Zone D: SERVICES / CONTACT
+       ═══════════════════════════════════════ */
+
+    function applyIntroFadedOut() {
+      moonWrap.classList.remove('is-exiting');
+      moonWrap.style.transform = 'scale(3.5)';
+      moonWrap.style.opacity = '0';
+
+      introScene1.style.opacity = '0';
+      introScene1.style.pointerEvents = 'none';
+      introScene2.style.opacity = '0';
+      introScene2.style.pointerEvents = 'none';
+
+      scrollHint.style.opacity = '0';
+
+      scene2Label.style.opacity = '0';
+      scene2Label.style.transform = 'translateY(24px)';
+      scene2Logo.style.opacity = '0';
+      scene2Logo.style.transform = 'translateY(28px)';
+
+      scene2Tagline.querySelectorAll('.tagline-char').forEach((ch) => {
+        ch.style.opacity = '0';
+        ch.style.transform = 'translateY(8px)';
+      });
+    }
+
+    function freezeIntroScene2() {
+      moonWrap.classList.remove('is-exiting');
+      moonWrap.style.transform = 'scale(3.5)';
+      moonWrap.style.opacity = '0';
+
+      introScene1.style.opacity = '0';
+      introScene1.style.pointerEvents = 'none';
+      introScene2.style.opacity = '1';
+      introScene2.style.pointerEvents = 'auto';
+
+      scrollHint.style.opacity = '0';
+
+      scene2Label.style.opacity = '1';
+      scene2Label.style.transform = 'translateY(0)';
+      scene2Logo.style.opacity = '1';
+      scene2Logo.style.transform = 'translateY(0)';
+
+      scene2Tagline.querySelectorAll('.tagline-char').forEach((ch) => {
+        ch.style.opacity = '1';
+        ch.style.transform = 'translateY(0)';
+      });
+    }
+
+    function resetMoonToInitial() {
+      moonWrap.classList.remove('is-exiting');
+      moonWrap.style.transform = 'scale(1)';
+      moonWrap.style.opacity = '1';
+    }
+
+    function updateIntroCorridor(scrollY) {
+      const bridgeStartY = getAboutBridgeStartY();
+      const aboutStartY = getAboutStartY();
+      const vh = window.innerHeight;
+
+      document.body.classList.remove('intro-scene-2-visible');
+      moonWrap.classList.remove('is-exiting');
+      moonWrap.style.transform = 'scale(3.5)';
+      moonWrap.style.opacity = '0';
+
+      introScene1.style.opacity = '0';
+      introScene1.style.pointerEvents = 'none';
+
+      let scene2Vis = 1;
+      if (scrollY >= bridgeStartY) {
+        const fadeRange = Math.max(aboutStartY - bridgeStartY, 1);
+        scene2Vis = 1 - clamp((scrollY - bridgeStartY) / fadeRange, 0, 1);
+      }
+
+      introScene2.style.opacity = String(scene2Vis);
+      introScene2.style.pointerEvents = scene2Vis > 0.5 ? 'auto' : 'none';
+
+      scrollHint.style.opacity = scrollY < vh * 0.35 ? '1' : '0';
+
+      scene2Label.style.opacity = String(scene2Vis);
+      scene2Label.style.transform = 'translateY(' + (24 * (1 - scene2Vis)) + 'px)';
+      scene2Logo.style.opacity = String(scene2Vis);
+      scene2Logo.style.transform = 'translateY(' + (28 * (1 - scene2Vis)) + 'px)';
+
+      scene2Tagline.querySelectorAll('.tagline-char').forEach((ch) => {
+        ch.style.opacity = String(scene2Vis);
+        ch.style.transform = 'translateY(' + (8 * (1 - scene2Vis)) + 'px)';
+      });
+    }
+
+    function updateCarousel(servicesP) {
+      const n = carouselCards.length;
+      const slideP = clamp(servicesP, 0, 1) * (n - 1);
+      const offsetX = slideP * carouselMetrics.step;
+
+      carouselTrack.style.transform = 'translate3d(' + (-offsetX) + 'px, 0, 0)';
+
+      const activeIndex = clamp(Math.round(slideP), 0, n - 1);
+
+      carouselCards.forEach((card, i) => {
+        card.classList.toggle('is-active', i === activeIndex);
+      });
+    }
+
+    function updateServices() {
+      const servicesP = getSectionProgress(phaseServices);
+      updateCarousel(servicesP);
+    }
+
+    function updateContact() {
+      const rect = contactContent.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const t = clamp(1 - (rect.top - vh * 0.94) / (vh * 0.22), 0, 1);
+      const eased = easeOutCubic(t);
+      contactContent.style.opacity = String(eased);
+      contactContent.style.transform = 'translateY(' + (28 * (1 - eased)) + 'px)';
+    }
+
+    function initContactForm() {
+      const form = document.getElementById('contact-form');
+      if (!form) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        // 本番時：action を Formspree / formsubmit.co 等へ差し替え
+        const btn = form.querySelector('.form-submit');
+        const prev = btn.textContent;
+        btn.textContent = '送信を受け付けました';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.disabled = false;
+          form.reset();
+        }, 2800);
+      });
+    }
+
+    function updateScrollMode() {
+      const scrollY = window.scrollY;
+      const aboutStartY = getAboutStartY();
+
+      if (!introComplete) {
+        ticking = false;
+        return;
+      }
+
+      if (scrollY < aboutStartY) {
+        updateIntroCorridor(scrollY);
+      } else {
+        applyIntroFadedOut();
+      }
+
+      updateAboutFlowScroll(scrollY);
+
+      updateServices();
+      updateContact();
+      updateEnding();
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (mode === MODE.INTRO) {
+        onIntroScrollLock();
+        return;
+      }
+
+      tryReenterIntroMode();
+      if (mode === MODE.INTRO) return;
+
+      if (!ticking) {
+        requestAnimationFrame(updateScrollMode);
+        ticking = true;
+      }
+    }
+
+    function onResize() {
+      measureCarousel();
+      measureAboutFlow();
+      measureEnding();
+      if (mode === MODE.SCROLL) {
+        updateScrollMode();
+      }
+    }
+
+    function init() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+
+      applyImages();
+      buildTaglineChars();
+      measureCarousel();
+      measureAboutFlow();
+      measureEnding();
+      initContactForm();
+      resetEndingVisual();
+      window.scrollTo(0, 0);
+
+      window.addEventListener('wheel', onIntroWheel, { passive: false });
+      window.addEventListener('keydown', onIntroKeydown);
+      window.addEventListener('touchstart', onIntroTouchStart, { passive: true });
+      window.addEventListener('touchmove', onIntroTouchMove, { passive: false });
+      window.addEventListener('touchend', onIntroTouchEnd, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          mode = MODE.INTRO;
+          introStep = INTRO_STEP.IDLE;
+          introComplete = false;
+          isReentering = false;
+          scrollHasLeftTop = false;
+          document.body.classList.add('is-intro-locked');
+          document.body.classList.remove('intro-scene-2-visible', 'intro-complete');
+          resetIntroVisualToIdle();
+          resetAboutFlowScroll();
+          resetEndingVisual();
+          window.scrollTo(0, 0);
+        }
+      });
+    }
+
+    init();
+  </script>
+
+</body>
+</html>
